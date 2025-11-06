@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: employee-svc
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydb
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+    initialization-mode: always  # Ensures Spring initializes the DB
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true                # Logs SQL queries
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update           # ❌ create-drop can be used to drop tables on shutdown
+      # ✅ create = create tables if not exist
+    open-in-view: false          # Avoid lazy-loading issues outside transaction
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+
+server:
+  port: 8080
